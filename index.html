@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="John Burlando - Computer Science & UI/UX Portfolio">
+  <title>John Burlando | Software Engineering & UI/UX Portfolio</title>
+  <script>if(localStorage.getItem("portfolio-theme")==="dark"||(!localStorage.getItem("portfolio-theme")&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">John Burlando</a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="craigslist.html">Craigslist Redesign</a></li>
+          <li><a href="nseetrees.html">NSeeTrees CV</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li>
+  <button type="button" class="btn btn-secondary" id="theme-toggle" aria-pressed="false" style="padding: 0.35rem 0.75rem; font-size: 0.85rem;">
+    Dark Mode
+  </button>
+</li>
+        </ul>
+      </nav>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Computer Science &bull; UI/UX Design &bull; Charlotte, NC</p>
+        <h1>Designing clear, user-tested interfaces backed by solid engineering.</h1>
+        <p class="hero-summary">
+          Undergraduate double major in Computer Science at UNC Charlotte, studying Information Technology, and Artificial Intelligence. I focus on turning cluttered, high-friction workflows into accessible, responsive web applications grounded in usability testing.
+        </p>
+        <div class="hero-actions">
+          <a href="craigslist.html" class="btn btn-primary">Read Craigslist Case Study</a>
+          <a href="#projects" class="btn btn-secondary">View All Work</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work / Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Selected Work</h2>
+          <p>End-to-end UX case studies and full-stack software projects.</p>
+        </div>
+
+        <div class="project-grid">
+          <!-- Featured Case Study Card -->
+          <article class="project-card featured">
+            <div class="card-media">
+              <img src="images/craigslist/craigslist-hero-thumb.png" alt="Preview of the modernized responsive Craigslist desktop and mobile interface">
+            </div>
+            <div class="card-body">
+              <span class="tag">Featured UX Case Study</span>
+              <h3>Craigslist Modernization &amp; Responsive Redesign</h3>
+              <p>
+                Reimagining a legacy classifieds platform for modern desktop and mobile users, from heuristic critique and Figma wireframes to moderated usability testing and responsive front-end implementation.
+              </p>
+              <ul class="tech-list" aria-label="Tools and technologies used">
+                <li>Figma</li>
+                <li>Usability Testing</li>
+                <li>HTML / CSS / JS</li>
+                <li>Responsive UI</li>
+              </ul>
+              <a href="craigslist.html" class="card-link">Explore Full Case Study &rarr;</a>
+            </div>
+          </article>
+
+          <!-- Supporting Project 2 -->
+          <article class="project-card">
+            <div class="card-media">
+              <img src="images/nseetrees/nseetrees-thumb.png" alt="NSeeTrees bark species classification pipeline and sample tree bark patches">
+            </div>
+            <div class="card-body">
+              <span class="tag">Computer Vision &amp; ML</span>
+              <h3>NSeeTrees Bark Classification Pipeline</h3>
+              <p>
+                Field-collected dataset of 1,647 bark patches across five Charlotte tree species, combining custom OpenCV cropping tools, 74-dimensional HSV/LBP/Gabor features (80.39% RBF SVM accuracy), and CNN modeling.
+              </p>
+              <ul class="tech-list" aria-label="Tools and technologies used">
+                <li>Python</li>
+                <li>OpenCV</li>
+                <li>scikit-learn</li>
+                <li>PyTorch</li>
+              </ul>
+              <a href="nseetrees.html" class="card-link">View Project Overview &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section section-alt">
+      <div class="container about-grid">
+        <div>
+          <h2>About Me</h2>
+          <p>
+            I'm John Burlando, a student at the University of North Carolina at Charlotte pursuing a double major in Information Technology, and Artificial Intelligence. My coursework and project work span human-computer interaction, software engineering, computer vision, and natural language processing.
+          </p>
+          <p>
+            Whether I'm running moderated usability sessions in Figma or building custom data pipelines in Python, I care about measurable outcomes and identifying where users get stuck and iterating until the interface gets out of their way.
+          </p>
+        </div>
+        <div class="skills-box">
+          <h3>Core Capabilities</h3>
+          <ul class="skills-list">
+            <li><strong>Design &amp; Research:</strong> Figma Wireframing, Interactive Prototyping, Heuristic Evaluation, Moderated Usability Testing</li>
+            <li><strong>Front-End:</strong> Semantic HTML5, Modern CSS (Grid/Flexbox), Vanilla JavaScript, WCAG Accessibility</li>
+            <li><strong>Engineering &amp; ML:</strong> Python, Java, C, PyTorch, scikit-learn, Git / GitHub</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container contact-box">
+        <h2>Get in Touch</h2>
+        <p>Interested in discussing software engineering, UI/UX design, or any of the projects above? Reach me directly at <strong>jburland@charlotte.edu</strong> or connect on GitHub.</p>
+        <div class="hero-actions">
+          <a href="https://github.com/jburlando" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Profile</a>
+          <button type="button" class="btn btn-secondary" id="copy-email-btn" data-email="jburland@charlotte.edu">Copy Email Address</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 John Burlando. Built with semantic HTML, CSS, and JavaScript.</p>
+      <div style="display: flex; gap: 1.25rem;">
+        <a href="https://github.com/jburlando target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:jburland@charlotte.edu">Email</a>
+        <a href="#main-content">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

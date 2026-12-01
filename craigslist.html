@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Case Study: Modernizing Craigslist for Desktop and Mobile by John Burlando">
+  <title>Craigslist Redesign Case Study | John Burlando</title>
+  <script>if(localStorage.getItem("portfolio-theme")==="dark"||(!localStorage.getItem("portfolio-theme")&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">John Burlando</a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="craigslist.html" aria-current="page">Craigslist Redesign</a></li>
+          <li><a href="nseetrees.html">NSeeTrees CV</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li>
+  <button type="button" class="btn btn-secondary" id="theme-toggle" aria-pressed="false" style="padding: 0.35rem 0.75rem; font-size: 0.85rem;">
+    Dark Mode
+  </button>
+</li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Case Study Hero -->
+    <section class="case-hero">
+      <div class="container">
+        <p class="eyebrow">UI/UX Case Study &amp; Front-End Engineering</p>
+        <h1>Modernizing Craigslist: Turning Hypertext Clutter into a Responsive, User-Tested Marketplace</h1>
+        <p class="hero-summary">
+          A full design-to-code case study reimagining Craigslist's legacy classifieds experience for desktop and mobile, balancing high information density with modern visual hierarchy, moderated usability testing, and accessible front-end interactions.
+        </p>
+
+        <dl class="meta-strip">
+          <div class="meta-item">
+            <dt>My Role</dt>
+            <dd>UX Prototyping, Testing &amp; Front-End JS/CSS</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Key Ownership</dt>
+            <dd>Image Carousel, Autocomplete, WCAG &amp; Testing</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Validation</dt>
+            <dd>4 Moderated Sessions &bull; 5 Task Scenarios</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Tools &amp; Stack</dt>
+            <dd>Figma, Semantic HTML, CSS, Vanilla JS</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Case Study Narrative -->
+    <div class="container case-content">
+      <!-- 01. Define the Problem -->
+      <section class="case-section">
+        <span class="step-label">01 &bull; Define the Problem</span>
+        <h2>Utility Without Hierarchy Creates Everyday Friction</h2>
+        <p>
+          Craigslist remains one of the most popular local classifieds platforms because it is fast and no-nonsense. However, its 1990s hypertext interface creates serious usability barriers for everyday buyers and sellers, especially on smartphones:
+        </p>
+
+        <div class="callout-grid">
+          <div class="callout-card">
+            <h4>Visual Overload &amp; Weak Scanning</h4>
+            <p>The homepage presents hundreds of ungrouped text links with minimal spacing, forcing users to scan line-by-line rather than navigating clear category cards.</p>
+          </div>
+          <div class="callout-card">
+            <h4>Mobile Viewport &amp; Filter Strain</h4>
+            <p>Tiny tap targets, horizontal overflow, and buried search filters make browsing or posting listings on a phone tedious and error-prone.</p>
+          </div>
+          <div class="callout-card">
+            <h4>Unstructured Listing Pages</h4>
+            <p>Product pages bury pricing, location, and seller actions inside dense blocks of raw text with clunky thumbnail switching.</p>
+          </div>
+          <div class="callout-card">
+            <h4>Accessibility &amp; Dark-Mode Gaps</h4>
+            <p>Unlabeled form inputs, decorative icon clutter, and bright white backgrounds strain screen-reader users and low-light browsing.</p>
+          </div>
+        </div>
+
+        <figure class="figure-card">
+          <img src="images/craigslist/before-home.png" alt="Screenshot of the original Craigslist homepage showing dense columns of blue links">
+          <figcaption><strong>Starting Point:</strong> The legacy Craigslist homepage prioritizes raw link density over visual grouping, mobile responsiveness, or quick search discovery.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 02. Walk Through Your Process -->
+      <section class="case-section">
+        <span class="step-label">02 &bull; Process &amp; Design Decisions</span>
+        <h2>From Heuristic Critique &amp; Figma Wireframes to Functional Components</h2>
+        <p>
+          Our goal was not to turn Craigslist into a bloated social network, but to preserve its fast, utility-first DNA while introducing clear visual hierarchy, responsive breakpoints, and predictable interactive controls.
+        </p>
+
+        <h3>Early Wireframing &amp; Layout Architecture</h3>
+        <p>
+          We began in Figma by auditing core user journeys, searching for an item, filtering by category, inspecting a listing, and posting an ad, and translating them into low- and mid-fidelity wireframes across desktop and mobile viewports.
+        </p>
+
+        <figure class="figure-card">
+          <img src="images/craigslist/figma-wireframes.png" alt="Early Figma wireframes mapping out the modernized Craigslist homepage, search bar, and listing layout">
+          <figcaption><strong>Figma Wireframes:</strong> Establishing card-based category grouping, persistent breadcrumb navigation, and dedicated mobile layouts before applying visual polish.</figcaption>
+        </figure>
+
+        <h3>Key Design &amp; Engineering Decisions I Owned</h3>
+        <ul>
+          <li><strong>Interactive Listing Image Carousel:</strong> On item pages (such as our Charlotte <em>Moog Theremin</em> demo listing), I engineered a responsive image carousel with thumbnail synchronization and keyboard/button controls so buyers can inspect product photos smoothly on both desktop and touchscreens.</li>
+          <li><strong>Real-Time Search Autocomplete:</strong> Built an interactive search suggestion dropdown that filters matching listings and categories as users type, reducing the steps needed to jump straight to relevant results.</li>
+          <li><strong>High-Contrast Dark Mode &amp; Responsive Breakpoints:</strong> Structured clean CSS variables and mobile breakpoints so users can switch between light and dark themes without losing contrast or layout integrity.</li>
+        </ul>
+
+        <div class="comparison-grid">
+          <figure class="figure-card">
+            <img src="images/craigslist/before-listing.png" alt="Legacy Craigslist listing page with small thumbnails and unformatted text">
+            <figcaption><strong>Before (Listing Page):</strong> Unstructured text blocks and cramped photo thumbnails.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="images/craigslist/after-listing.png" alt="Redesigned Craigslist listing page featuring a clean image carousel, structured price card, and seller actions">
+            <figcaption><strong>After (Listing Page):</strong> Prominent image carousel, clear price/location hierarchy, and accessible seller actions.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 03. Show Testing and Outcomes -->
+      <section class="case-section">
+        <span class="step-label">03 &bull; Testing &amp; Iterations</span>
+        <h2>What Moderated Usability Testing Revealed - and What Changed</h2>
+        <p>
+          Before locking in the final build, we ran moderated usability tests on our interactive Figma prototypes with <strong>4 participants across 5 realistic task scenarios</strong> (finding specific items, toggling dark mode, navigating subcategories, and submitting a mobile listing). Watching real users interact with our prototype exposed four clear friction points that drove direct design and code revisions:
+        </p>
+
+        <div class="callout-grid">
+          <div class="callout-card">
+            <h4>1. Dark Mode Discoverability (&gt;10s Delay)</h4>
+            <p><strong>Finding:</strong> Participants took over 10 seconds to locate the dark mode switch.<br><strong>Fix:</strong> Relocated the toggle into the primary top navigation bar with clear iconography and accessible labeling.</p>
+          </div>
+          <div class="callout-card">
+            <h4>2. Mobile Search &amp; Autocomplete Clutter</h4>
+            <p><strong>Finding:</strong> Raw prices inside autocomplete rows cluttered small screens, and stale text blocked quick re-searches.<br><strong>Fix:</strong> Stripped price noise from suggestions, cleared input cleanly on click, and simplified the mobile placeholder to <code>"Search"</code>.</p>
+          </div>
+          <div class="callout-card">
+            <h4>3. Desktop Subcategory Hesitation</h4>
+            <p><strong>Finding:</strong> Users paused when drilling from broad categories into nested subcategories.<br><strong>Fix:</strong> Clarified category card hierarchy and added persistent breadcrumbs so users always knew where they were.</p>
+          </div>
+          <div class="callout-card">
+            <h4>4. Mobile Form Submission Visibility</h4>
+            <p><strong>Finding:</strong> On mobile viewports, primary submit buttons blended into form fields below the fold.<br><strong>Fix:</strong> Increased visual contrast and anchored the primary CTA so completion actions remained unmistakable.</p>
+          </div>
+        </div>
+
+        <figure class="figure-card">
+          <img src="images/craigslist/prototype-testing.png" alt="Figma prototype testing screen showing usability refinements to the search dropdown and mobile header">
+          <figcaption><strong>Prototype &amp; Iteration Artifact:</strong> Testing the interactive Figma flows allowed us to catch navigation and autocomplete friction before finalizing front-end code.</figcaption>
+        </figure>
+
+        <h3>Post-Build Code &amp; Accessibility Audit</h3>
+        <p>
+          During front-end implementation, I also ran a targeted responsiveness and accessibility pass, resolving CSS breakpoint regressions where header controls wrapped awkwardly on mid-sized viewports, and adding proper ARIA combobox/listbox semantics to the search autocomplete so screen readers announce suggestions accurately.
+        </p>
+      </section>
+
+      <!-- 04. Present the Final Product -->
+      <section class="case-section">
+        <span class="step-label">04 &bull; The Final Product</span>
+        <h2>A Fast, Accessible Experience Across Desktop and Mobile</h2>
+        <p>
+          The finished responsive web prototype transforms Craigslist from a wall of undifferentiated links into a clean, modern classifieds interface—retaining its speed and local focus while giving users scannable category cards, instant autocomplete search, an interactive photo carousel, dark mode support, and mobile-first layouts.
+        </p>
+
+        <div class="comparison-grid device-pair">
+          <figure class="figure-card">
+            <img src="images/craigslist/after-home.png" alt="Final redesigned Craigslist desktop homepage with centered search bar, Create Listing CTA, and top header controls">
+            <figcaption><strong>Final Desktop Homepage:</strong> Distraction-free search entry, prominent Create Listing action, and accessible header controls.</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="images/craigslist/after-mobile.png" alt="Final redesigned Craigslist mobile view showing stacked responsive layout and streamlined autocomplete search">
+            <figcaption><strong>Final Mobile Experience:</strong> Responsive layout with thumb-friendly controls and streamlined autocomplete search.</figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-actions" style="margin-top: 2rem;">
+          <!-- Update href below once you verify your repo/GitHub Pages visibility -->
+          <a href="https://github.com/GeekSquad-TEAM2FALL2026/ResponsiveImplementation" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View Project Repository / Live Demo &rarr;</a>
+          <a href="index.html#projects" class="btn btn-secondary">Back to Portfolio</a>
+        </div>
+      </section>
+
+      <!-- Bottom Project Switcher -->
+      <nav class="project-nav" aria-label="Project navigation">
+        <a href="index.html#projects" class="btn btn-secondary">&larr; All Projects</a>
+        <a href="nseetrees.html" class="btn btn-primary">Next: NSeeTrees CV Project &rarr;</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 John Burlando. Built with semantic HTML, CSS, and JavaScript.</p>
+      <div style="display: flex; gap: 1.25rem;">
+        <a href="https://github.com/jburlando target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:jburland@charlotte.edu">Email</a>
+        <a href="#main-content">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

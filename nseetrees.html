@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NSeeTrees - Tree Bark Species Classification Pipeline by John Burlando">
+  <title>NSeeTrees Computer Vision Project | John Burlando</title>
+  <script>if(localStorage.getItem("portfolio-theme")==="dark"||(!localStorage.getItem("portfolio-theme")&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");</script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">John Burlando</a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="craigslist.html">Craigslist Redesign</a></li>
+          <li><a href="nseetrees.html" aria-current="page">NSeeTrees CV</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li>
+  <button type="button" class="btn btn-secondary" id="theme-toggle" aria-pressed="false" style="padding: 0.35rem 0.75rem; font-size: 0.85rem;">
+    Dark Mode
+  </button>
+</li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Project Hero -->
+    <section class="case-hero">
+      <div class="container">
+        <p class="eyebrow">Computer Vision &bull; ITCS-4152</p>
+        <h1>NSeeTrees: Automated Tree Bark Species Classification</h1>
+        <p class="hero-summary">
+          An end-to-end computer vision pipeline built to classify five common North Carolina tree species solely from close-range bark texture, eliminating reliance on seasonal leaves, flowers, or canopy silhouettes.
+        </p>
+
+        <dl class="meta-strip">
+          <div class="meta-item">
+            <dt>Scope</dt>
+            <dd>Field Dataset &rarr; ML / CNN Pipeline</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Dataset</dt>
+            <dd>300 Field Photos &rarr; 1,647 Patches</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Best Classical Model</dt>
+            <dd>80.39% Accuracy (RBF SVM)</dd>
+          </div>
+          <div class="meta-item">
+            <dt>Stack</dt>
+            <dd>Python, OpenCV, scikit-learn, PyTorch</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Project Overview Body -->
+    <div class="container case-content">
+      <!-- 1. Problem & Dataset -->
+      <section class="case-section">
+        <span class="step-label">01 &bull; Problem &amp; Data Collection</span>
+        <h2>Identifying Trees Year-Round Without Foliage</h2>
+        <p>
+          Standard plant-identification apps rely heavily on leaf shape or blossoms, which fail during winter months or when branches sit high out of camera reach. Bark is visible year-round at eye level, but presents steep visual challenges: shifting outdoor lighting, lichen and moss occlusion, camera distance variance, and high intra-species texture similarity.
+        </p>
+        <p>
+          To build a clean benchmark from scratch, I captured <strong>300 raw field photographs</strong> across the UNC Charlotte campus and a South Charlotte public park covering five local species: <strong>American Elm, Eastern Red Cedar, Loblolly Pine, Crape Myrtle, and Maple</strong>.
+        </p>
+
+        <figure class="figure-card">
+          <img src="images/nseetrees/bark-samples.png" alt="Sample 512x512 cropped bark patches across American Elm, Eastern Red Cedar, Loblolly Pine, Crape Myrtle, and Maple">
+          <figcaption>Representative 512&times;512 bark patches extracted across the five target species after custom cropping and standardization.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 2. Custom Tooling & Pipeline -->
+      <section class="case-section">
+        <span class="step-label">02 &bull; Engineering &amp; Feature Pipeline</span>
+        <h2>Custom Dataset Tooling &amp; 74-Dimensional Texture Features</h2>
+        <p>
+          Raw smartphone photos contained background sky, grass, and uneven framing that would leak non-bark cues into a classifier. I wrote custom Python and OpenCV preprocessing utilities (<code>crop_patches.py</code> and <code>rename_patches.py</code>) to interactively extract and standardize <strong>1,647 non-overlapping 512&times;512 bark patches</strong> tied back to their parent tree IDs.
+        </p>
+
+        <div class="callout-grid">
+          <div class="callout-card">
+            <h4>Leakage-Free Validation</h4>
+            <p>Evaluated models using <strong>5-fold StratifiedGroupKFold</strong> grouped by source tree so patches from the same trunk never appeared in both training and validation splits.</p>
+          </div>
+          <div class="callout-card">
+            <h4>74-D Handcrafted Feature Vector</h4>
+            <p>Combined multi-channel <strong>HSV color histograms</strong>, multi-scale <strong>Local Binary Patterns (LBP)</strong>, and directional <strong>Gabor filter banks</strong> to capture furrow depth and ridge orientation.</p>
+          </div>
+        </div>
+
+        <figure class="figure-card">
+          <img src="images/nseetrees/pipeline-diagram.png" alt="NSeeTrees end-to-end pipeline diagram from raw field capture to OpenCV cropping, feature extraction, and classification">
+          <figcaption>End-to-end NSeeTrees architecture: field capture, interactive OpenCV patch extraction, 74-D texture/color encoding, and classifier evaluation.</figcaption>
+        </figure>
+      </section>
+
+      <!-- 3. Results & Next Steps -->
+      <section class="case-section">
+        <span class="step-label">03 &bull; Evaluation &amp; Deep Learning Expansion</span>
+        <h2>Benchmark Results &amp; CNN Architecture</h2>
+        <p>
+          Under strict tree-grouped cross-validation, classical texture and color descriptors proved highly discriminative despite natural lighting variation:
+        </p>
+        <ul>
+          <li><strong>RBF Support Vector Machine (SVM):</strong> Achieved <strong>80.39%</strong> mean cross-validation accuracy across the 5 species, separating smooth exfoliating bark (Crape Myrtle) from deeply furrowed ridges (Loblolly Pine and American Elm).</li>
+          <li><strong>Random Forest Classifier:</strong> Reached <strong>77.72%</strong> accuracy, providing feature-importance rankings that confirmed Gabor orientation energy and HSV value distributions carried the strongest signal.</li>
+          <li><strong>Convolutional Neural Network (PyTorch):</strong> Building on the classical baseline, the next stage trains an end-to-end CNN with geometric and photometric data augmentation to learn spatial hierarchies directly from raw 512&times;512 patches.</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="images/nseetrees/confusion-matrix.png" alt="Normalized confusion matrix for the NSeeTrees 5-species RBF SVM classifier">
+          <figcaption>5-fold StratifiedGroupKFold confusion matrix showing class-level precision and recall across the five Charlotte tree species.</figcaption>
+        </figure>
+      </section>
+
+      <!-- Bottom Project Switcher -->
+      <nav class="project-nav" aria-label="Project navigation">
+        <a href="index.html#projects" class="btn btn-secondary">&larr; All Projects</a>
+        <a href="craigslist.html" class="btn btn-primary">Next: Craigslist Redesign Case Study &rarr;</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 John Burlando. Built with semantic HTML, CSS, and JavaScript.</p>
+      <div style="display: flex; gap: 1.25rem;">
+        <a href="https://github.com/jburlando target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:jburland@charlotte.edu">Email</a>
+        <a href="#main-content">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
